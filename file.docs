@@ -1,0 +1,93 @@
+Smart Accommodation System - Chatbot Training Documentation
+
+Project Overview:
+This project is a PHP-based web application for booking and managing accommodation. It supports both admin and user roles and includes authentication, room management, booking workflows, payments, notifications, and profile management.
+
+Core Modules:
+- Authentication: login, register, logout, reset password
+- User interface: browse rooms, search rooms, book rooms, view bookings, update profile, payments
+- Admin interface: dashboard, manage rooms, manage bookings, manage payments, reports, user management
+- Notifications: email, SMS, in-system notifications
+- Configuration: database settings, payment gateway settings
+- Styling: Tailwind CSS for responsive UI
+
+Key Pages and Files:
+- `index.php`: public homepage and entry point
+- `browse_rooms.php`: room browsing page for users
+- `about.php`, `contact.php`: informational pages
+- `auth/login.php`, `auth/register.php`, `auth/logout.php`, `auth/reset_password.php`: authentication flow
+- `admin/dashboard.php`: admin overview and statistics
+- `admin/rooms.php`, `admin/add_room.php`, `admin/edit_room.php`, `admin/delete_room.php`: room CRUD management
+- `admin/bookings.php`: review and manage all bookings
+- `admin/payments.php`: payment tracking and management
+- `admin/reports.php`: revenue and occupancy reports
+- `user/dashboard.php`: user account summary
+- `user/search_rooms.php`: search available rooms with filters
+- `user/book_room.php`: complete room booking and pricing
+- `user/my_bookings.php`: view user booking history and status
+- `user/cancel_booking.php`: cancel an existing booking
+- `user/profile.php`, `user/update_profile.php`: manage user profile details
+- `config/db.php`: database connection settings
+- `config/payment_config.php`: payment provider settings
+- `notifications/send_email.php`, `notifications/send_sms.php`, `notifications/notifications.php`: notification delivery
+
+User Roles:
+- Admin:
+  - Manage rooms and room availability
+  - Review all bookings and change booking status
+  - Track payments and generate reports
+  - Manage users and system statistics
+- User:
+  - Search and browse rooms
+  - Book rooms for specific dates
+  - View booking status and history
+  - Cancel bookings
+  - Update profile information
+  - Complete payments through payment gateway(s)
+
+Common User Questions and Expected Bot Responses:
+- "How do I book a room?"
+  - Guide the user to `browse_rooms.php` or `user/search_rooms.php`, choose a room, select dates, and complete the booking.
+- "Can I cancel my booking?"
+  - Tell the user to visit `user/my_bookings.php` and use the cancel booking option.
+- "How do I create an account?"
+  - Direct the user to `auth/register.php` and explain registration details.
+- "What payment methods are supported?"
+  - Mention Stripe and PayPal configuration possibilities in `config/payment_config.php` and that payments are tracked in the system.
+- "How do I update my profile?"
+  - Instruct the user to go to `user/profile.php` or `user/update_profile.php`.
+- "How can admins add a new room?"
+  - Guide to `admin/add_room.php` and describe required room details like type, price, capacity, and availability.
+- "Where can I see booking reports?"
+  - Refer to `admin/reports.php` for revenue and occupancy analytics.
+
+Chatbot Training Topics:
+- Application purpose and target users
+- Authentication workflow and pages
+- Room search, filtering, and booking process
+- Booking lifecycle: pending, confirmed, cancelled
+- Payment tracking and confirmation
+- Notifications and communication channels
+- Admin vs user responsibilities
+- Setup and configuration requirements
+
+Training Prompts:
+- "Tell me about the Smart Accommodation System."
+- "What pages can a user access after logging in?"
+- "Explain how room management works for admins."
+- "How does the checkout/payment page work in this app?"
+- "What are the security features of this application?"
+- "What files should I update to configure database credentials?"
+- "How can I add Tailwind CSS or customize the UI?"
+
+Developer Notes:
+- Database: MySQL schema file is `database/smart_accommodation.sql`
+- Authentication: sessions are used to track logged-in state
+- Security: use prepared statements and hashed passwords
+- Configuration: update `config/db.php` and `config/payment_config.php` before deployment
+- Frontend: Tailwind CSS is loaded via CDN; customize UI in `assets/css` and `assets/js`
+
+Best Use of This Document:
+- Use as a knowledge base or prompt source for chatbot training
+- Combine with actual page content or code snippets for deeper understanding
+- Reference key file names and user journeys to answer questions accurately
